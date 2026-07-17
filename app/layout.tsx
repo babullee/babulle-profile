@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://babullee.github.io/babulle-profile/"),
   title: "Babullee 李仁柏 | Student Roboticist and Programmer",
   description:
     "Portfolio of Babullee 李仁柏, a student roboticist, programmer, strategist, and VEX Team 10004X member focused on robotics, C++, mathematics, engineering, and STEM.",
@@ -21,9 +22,20 @@ export const metadata: Metadata = {
     description:
       "Student roboticist, programmer, strategist, and VEX Team 10004X member.",
     type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1760,
+        height: 928,
+        alt: "Babullee student roboticist portfolio in an industrial technical-drawing style",
+      },
+    ],
   },
-  other: {
-    "codex-preview": "development",
+  twitter: {
+    card: "summary_large_image",
+    title: "Babullee 李仁柏 | Student Roboticist and Programmer",
+    description: "Student roboticist, programmer, strategist, and VEX Team 10004X member.",
+    images: ["/og.png"],
   },
   icons: {
     icon: "/favicon.svg",

@@ -21,7 +21,12 @@ const projects = [
     summary:
       "Programming, documentation, strategy, and leadership for VEX Team 10004X—from the Taiwan Open to the World Championship.",
     tags: ["C++", "VEXcode", "Strategy", "Documentation"],
-    status: "Media coming soon",
+    panel: {
+      label: "2025–2026 / PUSH BACK",
+      title: "World-qualified",
+      detail: "Award and season records are documented below.",
+    },
+    actions: [{ label: "View competition evidence", href: "#achievements", external: false, secondary: false }],
   },
   {
     index: "02",
@@ -30,16 +35,60 @@ const projects = [
     summary:
       "Reworked an existing VEX C++ template to make its structure easier for teammates and less-experienced programmers to understand and use.",
     tags: ["Code organisation", "Team tools", "Clarity"],
-    status: "Code comparison coming soon",
+    panel: {
+      label: "TEAM TOOL / C++",
+      title: "Clearer structure",
+      detail: "A teammate-focused refactor for easier navigation and use.",
+    },
+    actions: [],
   },
   {
     index: "03",
-    type: "Product development",
-    title: "Mathematics Card Game",
+    type: "Research case study",
+    title: "Mathzlet Research & Development",
     summary:
-      "Main developer of a class project exploring how a mathematics card game can turn learning into a more interactive experience.",
-    tags: ["Main developer", "Mathematics", "Prototype"],
-    status: "Project details coming soon",
+      "A team case study exploring how a visual, game-based mathematics experience could support children aged 5–6. Babullee led technical development and organisation, built the case-study site and main prototype, and contributed to the research.",
+    tags: ["Team research", "Ages 5–6", "Bilingual case study"],
+    panel: {
+      label: "RESEARCH → PROTOTYPE",
+      title: "Observe. Test. Build.",
+      detail: "The case study documents early feedback, design responses, and next steps without claiming proven learning gains.",
+    },
+    actions: [
+      {
+        label: "View market research",
+        href: "https://babullee.github.io/Team-02-Project/",
+        external: true,
+        secondary: false,
+      },
+    ],
+  },
+  {
+    index: "04",
+    type: "Playable prototype",
+    title: "Mathzlet",
+    summary:
+      "A responsive, bilingual mathematical adventure informed by the team’s research. As main developer, Babullee built an untimed experience that encourages young children and caregivers to notice patterns, combine quantities, and find more than one solution together.",
+    tags: ["Main developer", "Mathematics", "Bilingual prototype"],
+    panel: {
+      label: "PLAY / LEARN TOGETHER",
+      title: "Multiple paths forward",
+      detail: "Tutorials, missions, hints, parent prompts, and local progress support a calm cooperative experience.",
+    },
+    actions: [
+      {
+        label: "Play Mathzlet",
+        href: "https://babullee.github.io/Mathzlet-game/",
+        external: true,
+        secondary: false,
+      },
+      {
+        label: "Read the research",
+        href: "https://babullee.github.io/Team-02-Project/",
+        external: true,
+        secondary: true,
+      },
+    ],
   },
 ];
 
@@ -95,6 +144,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileNavRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>(".reveal");
@@ -115,6 +165,11 @@ export default function Home() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (menuOpen) {
+      window.requestAnimationFrame(() => {
+        mobileNavRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+      });
+    }
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape" && menuOpen) {
         setMenuOpen(false);
@@ -170,7 +225,13 @@ export default function Home() {
           <span>{menuOpen ? "Close" : "Menu"}</span>
           <span aria-hidden="true">{menuOpen ? "×" : "+"}</span>
         </button>
-        <nav id="mobile-navigation" className={`mobile-nav ${menuOpen ? "open" : ""}`} aria-label="Mobile navigation">
+        <nav
+          ref={mobileNavRef}
+          id="mobile-navigation"
+          className="mobile-nav"
+          aria-label="Mobile navigation"
+          hidden={!menuOpen}
+        >
           {navItems.map(([label, id]) => (
             <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}<span aria-hidden="true">↘</span></a>
           ))}
@@ -201,7 +262,7 @@ export default function Home() {
         </div>
         <a className="achievement-rail" href="#achievements">
           <span className="target-icon" aria-hidden="true"><i /></span>
-          <span><b>2025 VEX World Championship Competitor</b><small>Team 10004X <em>•</em> <strong>11th</strong> in Qualification Matches</small></span>
+          <span><b>2025–2026 Taiwan National Champion</b><small>Team 10004X <em>•</em> <strong>Qualified for the World Championship</strong></small></span>
           <Arrow />
         </a>
       </section>
@@ -241,13 +302,8 @@ export default function Home() {
         </div>
         <div className="journey reveal">
           <div className="journey-line" aria-hidden="true"><i /><i /><i /></div>
-          <article><span>TAIWAN</span><h3>2025 VEX Taiwan Open</h3><p>National Taiwan University</p><strong>Qualified for the VEX World Championship</strong></article>
-          <article><span>UNITED STATES</span><h3>VEX World Championship</h3><p>St. Louis · Team 10004X</p><strong>11th in qualification matches</strong></article>
-        </div>
-        <div className="media-strip reveal" aria-label="Future robotics media">
-          {['Robot photo', 'Engineering notebook', 'Match video', 'Code sample'].map((item) => (
-            <div key={item}><span aria-hidden="true">＋</span><p>{item}</p><small>Coming soon</small></div>
-          ))}
+          <article><span>TAIWAN</span><h3>Middle School National Championship</h3><p>2025–2026 VEX Taiwan Open</p><strong>Tournament Champion · World-qualified</strong></article>
+          <article><span>WORLD STAGE</span><h3>2026 VEX World Championship</h3><p>VEX V5 Middle School Event</p><strong>Rank 17 · 7 wins / 3 losses</strong></article>
         </div>
       </section>
 
@@ -257,8 +313,31 @@ export default function Home() {
           {projects.map((project, index) => (
             <article className={`project reveal ${index === 0 ? "featured" : ""}`} key={project.title}>
               <div className="project-meta"><span>{project.index}</span><small>{project.type}</small></div>
-              <div><h3>{project.title}</h3><p>{project.summary}</p><ul>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul></div>
-              <div className="project-placeholder"><span aria-hidden="true">{index === 0 ? "⌁" : "{ }"}</span><small>{project.status}</small></div>
+              <div className="project-copy">
+                <h3>{project.title}</h3>
+                <p>{project.summary}</p>
+                <ul>{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+                {project.actions.length > 0 && (
+                  <div className="project-actions">
+                    {project.actions.map((action) => (
+                      <a
+                        className={action.secondary ? "project-action secondary" : "project-action"}
+                        href={action.href}
+                        key={action.label}
+                        {...(action.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {action.label} <Arrow />
+                        {action.external && <span className="sr-only"> (external site, opens in a new tab)</span>}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="project-panel">
+                <small>{project.panel.label}</small>
+                <strong>{project.panel.title}</strong>
+                <p>{project.panel.detail}</p>
+              </div>
             </article>
           ))}
         </div>
@@ -277,11 +356,60 @@ export default function Home() {
       </section>
 
       <section id="achievements" className="section achievements-section">
-        <SectionHeading eyebrow="05 / Achievements" title="From Taiwan to St. Louis." />
-        <div className="achievement-map reveal">
-          <div className="map-line" aria-hidden="true"><i /><i /></div>
-          <article><span>01 / NTU</span><h3>2025 VEX Taiwan Open</h3><p>Helped Team 10004X qualify for the VEX World Championship through the 2025 VEX Taiwan Open at National Taiwan University.</p><small>Official competition evidence coming soon</small></article>
-          <article><span>02 / ST. LOUIS</span><h3>VEX World Championship</h3><p>Competed in St. Louis with Team 10004X, achieving 11th place during the qualification matches.</p><small>Competition media coming soon</small></article>
+        <SectionHeading eyebrow="05 / Achievements" title="Results with a record." />
+        <div className="evidence-grid reveal">
+          <article className="evidence-card featured-evidence">
+            <div className="evidence-copy">
+              <span>01 / AWARDS</span>
+              <p className="result-label">Tournament Champion · World-qualified</p>
+              <h3>Build quality and competition results</h3>
+              <p>Team 10004X’s 2025–2026 record shows Tournament Champions and Robot Skills 3rd Place at the VEX Taiwan Open Middle School National Championship, plus the Build Award at the TAI‑VEX Middle School Tournament.</p>
+            </div>
+            <figure>
+              <a href="robotics-awards-2025-2026.png" target="_blank" rel="noopener noreferrer">
+                {/* Shared Vite/Vinext page: intrinsic dimensions and lazy loading keep the static Pages asset predictable. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="robotics-awards-2025-2026.png"
+                  width="1416"
+                  height="622"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Robot Events awards table for the 2025–2026 Push Back season, showing a Build Award at the TAI-VEX Middle School Tournament and Tournament Champions plus Robot Skills 3rd Place at the VEX Taiwan Open Middle School National Championship; the championship award qualifies for the World Championship."
+                />
+              </a>
+              <figcaption>
+                Official awards record for the Push Back season.
+                <a href="robotics-awards-2025-2026.png" target="_blank" rel="noopener noreferrer">Open full-resolution awards record</a>
+              </figcaption>
+            </figure>
+          </article>
+          <article className="evidence-card">
+            <div className="evidence-copy">
+              <span>02 / RESULTS</span>
+              <p className="result-label">6–0 at TAI‑VEX · 7–3 at Worlds</p>
+              <h3>A season measured across five events</h3>
+              <p>The visible results include rank 2 with a 6–0 record at TAI‑VEX, rank 3 with a 6–2 record at the Taiwan Middle School National Championship, and rank 17 with a 7–3 record at the 2026 World Championship.</p>
+            </div>
+            <figure>
+              <a href="robotics-results-2025-2026.png" target="_blank" rel="noopener noreferrer">
+                {/* Shared Vite/Vinext page: intrinsic dimensions and lazy loading keep the static Pages asset predictable. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="robotics-results-2025-2026.png"
+                  width="1417"
+                  height="576"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Robot Events rankings table for the 2025–2026 Push Back season, showing five events: World Championship rank 17 with a 7–3 record, Taiwan Middle School National Championship rank 3 with a 6–2 record, a scrimmage rank 15 at 3–3, a Taiwan warm-up event rank 7 at 3–1, and the TAI-VEX Middle School Tournament rank 2 at 6–0."
+                />
+              </a>
+              <figcaption>
+                Official event results across the 2025–2026 season.
+                <a href="robotics-results-2025-2026.png" target="_blank" rel="noopener noreferrer">Open full-resolution results record</a>
+              </figcaption>
+            </figure>
+          </article>
         </div>
       </section>
 
